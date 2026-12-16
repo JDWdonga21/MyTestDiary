@@ -10,7 +10,7 @@ android {
         applicationId "com.kuderitest.mytestdiary"
         minSdk 21
         targetSdk 36
-        versionCode 9
+        versionCode 10
         versionName "1.7"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
