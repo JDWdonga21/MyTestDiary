@@ -1,3 +1,16 @@
 <resources>
     <string name="app_name">달밤의 다이어리</string>
+    <!-- 날씨 -->
+    <string name="weather_sun">&#x2600;</string>
+    <string name="weather_partly">&#x1F324;</string>
+    <string name="weather_cloud">&#x2601;</string>
+    <string name="weather_dark_cloud">&#x1F327;</string>
+    <string name="weather_rain">&#x1F328;</string>
+    <string name="weather_snow">&#x2744;</string>
+    <!-- 감정 -->
+    <string name="mood_1">&#x1F61E;</string>
+    <string name="mood_2">&#x1F615;</string>
+    <string name="mood_3">&#x1F610;</string>
+    <string name="mood_4">&#x1F642;</string>
+    <string name="mood_5">&#x1F604;</string>
 </resources>

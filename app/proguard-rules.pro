@@ -1,4 +1,27 @@
 # Add project specific ProGuard rules here.
+
+# 스택 트레이스 가독성 유지
+-keepattributes SourceFile,LineNumberTable
+-renamesourcefileattribute SourceFile
+
+# Room - Entity, DAO 보호
+-keep class * extends androidx.room.RoomDatabase
+-keep @androidx.room.Entity class *
+-keep @androidx.room.Dao class *
+-keepclassmembers @androidx.room.Entity class * { *; }
+
+# Glide
+-keep public class * implements com.bumptech.glide.module.GlideModule
+-keep class * extends com.bumptech.glide.GeneratedAppGlideModule
+-keepclassmembers class * extends com.bumptech.glide.module.AppGlideModule { <init>(...); }
+
+# AdMob / Google Play Services
+-keep class com.google.android.gms.** { *; }
+
+# ViewBinding 보호
+-keep class * implements androidx.viewbinding.ViewBinding { *; }
+
+
 # You can control the set of applied configuration files using the
 # proguardFiles setting in build.gradle.
 #

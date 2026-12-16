@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/nav_today">
+
+    <fragment
+        android:id="@+id/nav_today"
+        android:name="com.kuderitest.mytestdiary.ui.today.TodayFragment"
+        android:label="오늘" />
+
+    <fragment
+        android:id="@+id/nav_calendar"
+        android:name="com.kuderitest.mytestdiary.ui.calendar.CalendarFragment"
+        android:label="달력" />
+
+    <fragment
+        android:id="@+id/nav_records"
+        android:name="com.kuderitest.mytestdiary.ui.records.RecordsFragment"
+        android:label="기록" />
+
+    <fragment
+        android:id="@+id/nav_stats"
+        android:name="com.kuderitest.mytestdiary.ui.stats.StatsFragment"
+        android:label="통계" />
+
+    <fragment
+        android:id="@+id/nav_settings"
+        android:name="com.kuderitest.mytestdiary.ui.settings.SettingsFragment"
+        android:label="설정" />
+
+</navigation>
