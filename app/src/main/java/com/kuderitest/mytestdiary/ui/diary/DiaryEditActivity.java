@@ -47,28 +47,25 @@ public class DiaryEditActivity extends AppCompatActivity {
     private List<Attachment> attachments = new ArrayList<>();
     private AttachmentAdapter attachmentAdapter;
 
-    private final ActivityResultLauncher<Intent> photoLauncher = registerForActivityResult(
-            new ActivityResultContracts.StartActivityForResult(), result -> {
-                if (result.getResultCode() == RESULT_OK && result.getData() != null) {
-                    Uri uri = result.getData().getData();
-                    if (uri != null) {
-                        repo.getExecutor().execute(() -> {
-                            String path = ImageUtil.copyImageToInternal(this, uri);
-                            if (path != null && journalId > 0) {
-                                Attachment att = new Attachment();
-                                att.journalId = journalId;
-                                att.filePath = path;
-                                att.mimeType = "image/jpeg";
-                                att.sortOrder = attachments.size();
-                                long id = repo.saveAttachment(att);
-                                att.id = (int) id;
-                                runOnUiThread(() -> {
-                                    attachments.add(att);
-                                    attachmentAdapter.notifyItemInserted(attachments.size() - 1);
-                                });
-                            }
-                        });
-                    }
+    private final ActivityResultLauncher<androidx.activity.result.PickVisualMediaRequest> photoLauncher =
+            registerForActivityResult(new ActivityResultContracts.PickVisualMedia(), uri -> {
+                if (uri != null) {
+                    repo.getExecutor().execute(() -> {
+                        String path = ImageUtil.copyImageToInternal(this, uri);
+                        if (path != null && journalId > 0) {
+                            Attachment att = new Attachment();
+                            att.journalId = journalId;
+                            att.filePath = path;
+                            att.mimeType = "image/jpeg";
+                            att.sortOrder = attachments.size();
+                            long id = repo.saveAttachment(att);
+                            att.id = (int) id;
+                            runOnUiThread(() -> {
+                                attachments.add(att);
+                                attachmentAdapter.notifyItemInserted(attachments.size() - 1);
+                            });
+                        }
+                    });
                 }
             });
 
@@ -325,9 +322,9 @@ public class DiaryEditActivity extends AppCompatActivity {
     }
 
     private void launchPhotoPicker() {
-        Intent intent = new Intent(Intent.ACTION_PICK);
-        intent.setType("image/*");
-        photoLauncher.launch(intent);
+        photoLauncher.launch(new androidx.activity.result.PickVisualMediaRequest.Builder()
+                .setMediaType(ActivityResultContracts.PickVisualMedia.ImageOnly.INSTANCE)
+                .build());
     }
 
     private void confirmDelete() {
