@@ -2,11 +2,13 @@ package com.kuderitest.mytestdiary.data.entity;
 
 import androidx.room.Entity;
 import androidx.room.ForeignKey;
+import androidx.room.Index;
 import androidx.room.PrimaryKey;
 
 @Entity(
     tableName = "Attachment",
-    foreignKeys = @ForeignKey(entity = JournalEntry.class, parentColumns = "id", childColumns = "journalId", onDelete = ForeignKey.CASCADE)
+    foreignKeys = @ForeignKey(entity = JournalEntry.class, parentColumns = "id", childColumns = "journalId", onDelete = ForeignKey.CASCADE),
+    indices = {@Index("journalId")}
 )
 public class Attachment {
     @PrimaryKey(autoGenerate = true)
