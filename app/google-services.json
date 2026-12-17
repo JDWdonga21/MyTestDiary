@@ -14,6 +14,14 @@
       },
       "oauth_client": [
         {
+          "client_id": "380759157789-j7hlvkgckd626m25vhe67a0cgecvi0tq.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.kuderitest.mytestdiary",
+            "certificate_hash": "37a88e5060d023e88d6c07e35d702c9bb6abb850"
+          }
+        },
+        {
           "client_id": "380759157789-2bli20oq0jcmvpactp382b7rkcuk6r7m.apps.googleusercontent.com",
           "client_type": 3
         }
