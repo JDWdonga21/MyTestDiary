@@ -17,4 +17,10 @@ public class MomentNote {
 
     @ColumnInfo(name = "content")
     public String content; // max 300자
+
+    @ColumnInfo(name = "updated_at")
+    public long updatedAt; // System.currentTimeMillis()
+
+    @ColumnInfo(name = "is_deleted")
+    public int isDeleted; // 0 or 1
 }

@@ -41,6 +41,43 @@
         </com.google.android.material.card.MaterialCardView>
 
         <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="클라우드 동기화" android:textSize="13sp" android:textColor="#757575"
+            android:paddingBottom="8dp"/>
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="16dp">
+
+                <TextView
+                    android:id="@+id/tv_sync_status"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="로그인하면 다른 기기에서도 일기를 읽고 쓸 수 있습니다."
+                    android:textSize="13sp"
+                    android:paddingBottom="12dp"/>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_google_sign_in"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Google 계정으로 로그인"
+                    style="@style/Widget.Material3.Button"/>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_sign_out"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="로그아웃"
+                    android:visibility="gone"
+                    style="@style/Widget.Material3.Button.OutlinedButton"/>
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
             android:text="데이터 관리" android:textSize="13sp" android:textColor="#757575"
             android:paddingBottom="8dp"/>
 

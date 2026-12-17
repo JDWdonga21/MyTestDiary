@@ -1,5 +1,6 @@
 plugins {
     id 'com.android.application'
+    id 'com.google.gms.google-services'
 }
 
 android {
@@ -8,7 +9,7 @@ android {
 
     defaultConfig {
         applicationId "com.kuderitest.mytestdiary"
-        minSdk 21
+        minSdk 23
         targetSdk 36
         versionCode 10
         versionName "1.7"
@@ -58,6 +59,12 @@ dependencies {
 
     // AdMob
     implementation 'com.google.android.gms:play-services-ads:23.0.0'
+
+    // Firebase
+    implementation platform('com.google.firebase:firebase-bom:33.7.0')
+    implementation 'com.google.firebase:firebase-firestore'
+    implementation 'com.google.firebase:firebase-auth'
+    implementation 'com.google.android.gms:play-services-auth:21.3.0'
 
     testImplementation 'junit:junit:4.13.2'
     androidTestImplementation 'androidx.test.ext:junit:1.1.5'

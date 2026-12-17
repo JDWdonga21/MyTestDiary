@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "380759157789",
+    "project_id": "mytestdiary-81096",
+    "storage_bucket": "mytestdiary-81096.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:380759157789:android:943d6b6f791412efb96af4",
+        "android_client_info": {
+          "package_name": "com.kuderitest.mytestdiary"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "380759157789-2bli20oq0jcmvpactp382b7rkcuk6r7m.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBJ6FNkUsUxWRRO1driGgR5fu6QFHde5WI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "380759157789-2bli20oq0jcmvpactp382b7rkcuk6r7m.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

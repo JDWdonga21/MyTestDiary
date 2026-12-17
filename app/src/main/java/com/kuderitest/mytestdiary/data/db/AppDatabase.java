@@ -22,7 +22,7 @@ import com.kuderitest.mytestdiary.data.entity.Tag;
 
 @Database(
     entities = {JournalEntry.class, Tag.class, JournalTag.class, Attachment.class, AppSettings.class, MomentNote.class},
-    version = 5,
+    version = 6,
     exportSchema = true
 )
 public abstract class AppDatabase extends RoomDatabase {
@@ -102,6 +102,14 @@ public abstract class AppDatabase extends RoomDatabase {
         }
     };
 
+    static final Migration MIGRATION_5_6 = new Migration(5, 6) {
+        @Override
+        public void migrate(@NonNull SupportSQLiteDatabase db) {
+            db.execSQL("ALTER TABLE moment_notes ADD COLUMN `updated_at` INTEGER NOT NULL DEFAULT 0");
+            db.execSQL("ALTER TABLE moment_notes ADD COLUMN `is_deleted` INTEGER NOT NULL DEFAULT 0");
+        }
+    };
+
     static final Migration MIGRATION_2_3 = new Migration(2, 3) {
         @Override
         public void migrate(@NonNull SupportSQLiteDatabase db) {
@@ -122,7 +130,7 @@ public abstract class AppDatabase extends RoomDatabase {
                         AppDatabase.class,
                         "MyDiart.db"
                     )
-                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5)
+                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6)
                     .build();
                 }
             }

@@ -8,6 +8,7 @@ import com.kuderitest.mytestdiary.data.entity.JournalEntry;
 import com.kuderitest.mytestdiary.data.entity.JournalTag;
 import com.kuderitest.mytestdiary.data.entity.MomentNote;
 import com.kuderitest.mytestdiary.data.entity.Tag;
+import com.kuderitest.mytestdiary.sync.SyncManager;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -29,29 +30,42 @@ public class JournalRepository {
         return new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault()).format(new Date());
     }
 
+    private final SyncManager sync = SyncManager.getInstance();
+
     // 일기 저장 (동기, 백그라운드 스레드에서 호출)
     public long saveJournal(JournalEntry entry) {
         String now = now();
         if (entry.createdAt == null) entry.createdAt = now;
         entry.updatedAt = now;
-        return db.journalDao().insert(entry);
+        long id = db.journalDao().insert(entry);
+        entry.id = (int) id;
+        sync.uploadJournal(entry);
+        return id;
     }
 
     public void updateJournal(JournalEntry entry) {
         entry.updatedAt = now();
         db.journalDao().update(entry);
+        sync.uploadJournal(entry);
     }
 
     public void softDeleteJournal(int id) {
-        db.journalDao().softDelete(id, now());
+        String now = now();
+        db.journalDao().softDelete(id, now);
+        sync.deleteJournalCloud(id, now);
     }
 
     public void restoreJournal(int id) {
-        db.journalDao().restore(id, now());
+        String now = now();
+        db.journalDao().restore(id, now);
+        JournalEntry entry = db.journalDao().getById(id);
+        if (entry != null) sync.uploadJournal(entry);
     }
 
     public void hardDeleteJournal(int id) {
         db.journalDao().hardDelete(id);
+        // 완전 삭제는 클라우드에서도 삭제
+        sync.deleteJournalCloud(id, now());
     }
 
     public void hardDeleteAll() {
@@ -142,7 +156,11 @@ public class JournalRepository {
 
     // 순간 메모
     public long saveMomentNote(MomentNote note) {
-        return db.momentNoteDao().insert(note);
+        note.updatedAt = System.currentTimeMillis();
+        long id = db.momentNoteDao().insert(note);
+        note.id = (int) id;
+        sync.uploadMomentNote(note);
+        return id;
     }
 
     public List<MomentNote> getMomentNotesByDate(String date) {
@@ -150,11 +168,14 @@ public class JournalRepository {
     }
 
     public void deleteMomentNote(int id) {
+        sync.deleteMomentCloud(id, System.currentTimeMillis());
         db.momentNoteDao().deleteById(id);
     }
 
     public void updateMomentNote(MomentNote note) {
+        note.updatedAt = System.currentTimeMillis();
         db.momentNoteDao().update(note);
+        sync.uploadMomentNote(note);
     }
 
     public List<MomentNote> getAllMomentNotes() {

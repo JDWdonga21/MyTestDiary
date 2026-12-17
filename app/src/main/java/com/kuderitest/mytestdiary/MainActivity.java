@@ -13,6 +13,7 @@ import com.google.android.gms.ads.AdView;
 import com.google.android.gms.ads.MobileAds;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.kuderitest.mytestdiary.databinding.ActivityMainBinding;
+import com.kuderitest.mytestdiary.sync.SyncManager;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -26,6 +27,10 @@ public class MainActivity extends AppCompatActivity {
         WindowCompat.setDecorFitsSystemWindows(getWindow(), true);
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+
+        // SyncManager 초기화 및 클라우드 동기화
+        SyncManager.getInstance().init(this);
+        SyncManager.getInstance().syncFromCloud(null);
 
         // AdMob 초기화
         MobileAds.initialize(this, initializationStatus -> {});

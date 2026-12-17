@@ -30,4 +30,7 @@ public interface MomentNoteDao {
 
     @Query("SELECT * FROM moment_notes ORDER BY recorded_at ASC")
     List<MomentNote> getAll();
+
+    @Query("SELECT * FROM moment_notes WHERE id = :id LIMIT 1")
+    MomentNote getById(int id);
 }
