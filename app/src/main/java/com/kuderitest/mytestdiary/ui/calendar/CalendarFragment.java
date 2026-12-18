@@ -1,5 +1,6 @@
 package com.kuderitest.mytestdiary.ui.calendar;
 
+import com.kuderitest.mytestdiary.util.HelpUtil;
 import android.app.AlertDialog;
 import android.content.Intent;
 import android.graphics.Color;
@@ -58,6 +59,7 @@ public class CalendarFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+        binding.btnHelp.setOnClickListener(v -> HelpUtil.show(requireContext(), HelpUtil.CALENDAR));
 
         repo = new JournalRepository(requireContext());
         displayMonth = Calendar.getInstance();

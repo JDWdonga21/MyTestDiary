@@ -1,5 +1,6 @@
 package com.kuderitest.mytestdiary.ui.diary;
 
+import com.kuderitest.mytestdiary.util.HelpUtil;
 import android.app.DatePickerDialog;
 import android.content.Intent;
 import android.net.Uri;
@@ -141,6 +142,9 @@ public class DiaryEditActivity extends AppCompatActivity {
                 } else if (id == R.id.action_delete) {
                     confirmDelete();
                     return true;
+                } else if (id == R.id.action_help) {
+                    HelpUtil.show(this, HelpUtil.DIARY_DETAIL);
+                    return true;
                 }
                 return false;
             });
@@ -153,6 +157,18 @@ public class DiaryEditActivity extends AppCompatActivity {
                     return true;
                 } else if (id == R.id.action_hard_delete) {
                     confirmHardDelete();
+                    return true;
+                } else if (id == R.id.action_help) {
+                    HelpUtil.show(this, HelpUtil.DIARY_TRASH);
+                    return true;
+                }
+                return false;
+            });
+        } else {
+            binding.toolbar.inflateMenu(R.menu.menu_help);
+            binding.toolbar.setOnMenuItemClickListener(item -> {
+                if (item.getItemId() == R.id.action_help) {
+                    HelpUtil.show(this, HelpUtil.DIARY_WRITE);
                     return true;
                 }
                 return false;

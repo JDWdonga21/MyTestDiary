@@ -1,5 +1,6 @@
 package com.kuderitest.mytestdiary.ui.settings;
 
+import com.kuderitest.mytestdiary.util.HelpUtil;
 import android.app.Activity;
 import android.content.Intent;
 import android.net.Uri;
@@ -92,6 +93,7 @@ public class SettingsFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+        binding.btnHelp.setOnClickListener(v -> HelpUtil.show(requireContext(), HelpUtil.SETTINGS));
 
         binding.tvVersion.setText("버전 " + BuildConfig.VERSION_NAME);
         updateSyncUI();

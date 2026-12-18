@@ -1,5 +1,6 @@
 package com.kuderitest.mytestdiary.ui.today;
 
+import com.kuderitest.mytestdiary.util.HelpUtil;
 import android.content.Intent;
 import android.os.Bundle;
 import android.text.Editable;
@@ -48,6 +49,7 @@ public class TodayFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+        binding.btnHelp.setOnClickListener(v -> HelpUtil.show(requireContext(), HelpUtil.TODAY));
 
         repo = new JournalRepository(requireContext());
         currentDate = Calendar.getInstance();

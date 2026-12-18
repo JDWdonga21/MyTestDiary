@@ -1,5 +1,6 @@
 package com.kuderitest.mytestdiary.ui.records;
 
+import com.kuderitest.mytestdiary.util.HelpUtil;
 import android.app.AlertDialog;
 import android.content.Intent;
 import android.os.Bundle;
@@ -46,6 +47,7 @@ public class RecordsFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+        binding.btnHelp.setOnClickListener(v -> HelpUtil.show(requireContext(), HelpUtil.RECORDS));
 
         repo = new JournalRepository(requireContext());
 

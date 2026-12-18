@@ -1,5 +1,6 @@
 package com.kuderitest.mytestdiary.ui.stats;
 
+import com.kuderitest.mytestdiary.util.HelpUtil;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -28,6 +29,7 @@ public class StatsFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+        binding.btnHelp.setOnClickListener(v -> HelpUtil.show(requireContext(), HelpUtil.STATS));
         repo = new JournalRepository(requireContext());
         loadStats();
     }
