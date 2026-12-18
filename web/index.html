@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>달밤의 다이어리</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>달밤의 다이어리</h1>
+    <div id="userbox" hidden>
+      <span id="useremail"></span>
+      <button id="btn-signout" class="ghost">로그아웃</button>
+    </div>
+  </header>
+
+  <section id="login" hidden>
+    <p>앱과 같은 Google 계정으로 로그인하면 일기와 순간 메모를 PC에서 읽고 쓸 수 있습니다.</p>
+    <button id="btn-signin" class="primary">Google 계정으로 로그인</button>
+    <p id="login-error" class="error"></p>
+  </section>
+
+  <main id="app" hidden>
+    <nav class="tabs">
+      <button data-tab="journals" class="tab active">일기</button>
+      <button data-tab="moments" class="tab">순간 메모</button>
+    </nav>
+
+    <div id="pane-journals" class="pane">
+      <aside>
+        <div class="toolbar">
+          <input id="search" type="search" placeholder="일기 검색">
+          <button id="btn-new-journal" class="primary">+ 새 일기</button>
+        </div>
+        <div class="filters">
+          <label><input type="radio" name="filter" value="all" checked> 전체</label>
+          <label><input type="radio" name="filter" value="fav"> 즐겨찾기</label>
+          <label><input type="radio" name="filter" value="trash"> 휴지통</label>
+        </div>
+        <ul id="journal-list" class="list"></ul>
+      </aside>
+
+      <section id="editor" class="editor" hidden>
+        <div class="row">
+          <label>날짜 <input id="j-date" type="date"></label>
+          <button id="j-fav" class="ghost" title="즐겨찾기">☆</button>
+        </div>
+        <input id="j-title" type="text" placeholder="제목">
+        <textarea id="j-content" rows="12" placeholder="오늘 하루는 어땠나요?"></textarea>
+        <label class="block">감사 일기 (한 줄에 하나씩)
+          <textarea id="j-gratitude" rows="3"></textarea>
+        </label>
+        <div class="row">
+          <span>날씨</span><span id="j-weather" class="choices"></span>
+        </div>
+        <div class="row">
+          <span>감정</span><span id="j-mood" class="choices"></span>
+        </div>
+        <p class="hint">사진과 태그는 앱에서만 관리됩니다.</p>
+        <div class="row actions">
+          <button id="j-save" class="primary">저장</button>
+          <button id="j-delete" class="danger">삭제</button>
+          <button id="j-restore" class="ghost" hidden>복원</button>
+          <button id="j-hard" class="danger" hidden>완전 삭제</button>
+        </div>
+      </section>
+      <section id="editor-empty" class="editor empty">왼쪽에서 일기를 선택하거나 새 일기를 작성하세요.</section>
+    </div>
+
+    <div id="pane-moments" class="pane" hidden>
+      <aside class="wide">
+        <div class="toolbar">
+          <input id="m-input" type="text" maxlength="300" placeholder="순간 메모 (최대 300자)">
+          <button id="m-add" class="primary">추가</button>
+        </div>
+        <ul id="moment-list" class="list"></ul>
+      </aside>
+    </div>
+  </main>
+
+  <div id="toast"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
