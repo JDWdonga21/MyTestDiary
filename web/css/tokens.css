@@ -1,0 +1,43 @@
+/* 디자인 토큰: 색/간격/반경은 여기서만 정의한다. 다크 모드는 [data-theme="dark"] 로 덮어쓴다. */
+:root {
+  --bg: #f4f6fb;
+  --surface: #ffffff;
+  --surface-2: #eef1f8;
+  --border: #e0e4ef;
+  --text: #1b1e27;
+  --muted: #697085;
+  --primary: #3b7bf6;
+  --primary-hover: #2f68d8;
+  --primary-contrast: #ffffff;
+  --primary-soft: rgba(59, 123, 246, .12);
+  --danger: #d4372f;
+  --danger-soft: rgba(212, 55, 47, .10);
+  --success: #23995f;
+  --overlay: rgba(15, 18, 30, .45);
+
+  --radius: 14px;
+  --radius-sm: 9px;
+  --shadow: 0 1px 2px rgba(20, 28, 50, .06), 0 6px 20px rgba(20, 28, 50, .06);
+  --sidebar-w: 232px;
+  --font: "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --bg: #12131a;
+  --surface: #1b1d27;
+  --surface-2: #242734;
+  --border: #2f3342;
+  --text: #e7e9f2;
+  --muted: #9aa0b4;
+  --primary: #6b9cff;
+  --primary-hover: #86adff;
+  --primary-contrast: #0e1426;
+  --primary-soft: rgba(107, 156, 255, .16);
+  --danger: #ff6b63;
+  --danger-soft: rgba(255, 107, 99, .14);
+  --success: #4cc58a;
+  --overlay: rgba(0, 0, 0, .6);
+  --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px rgba(0, 0, 0, .35);
+  color-scheme: dark;
+}
