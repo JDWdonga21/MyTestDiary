@@ -1,5 +1,5 @@
-import { h, toast, confirmDialog, promptDialog } from "../ui.js";
-import { emptyState, momentItem } from "../components.js";
+import { h, toast } from "../ui.js";
+import { emptyState, momentItem, momentHandlers } from "../components.js";
 import { formatKoDate, todayStr, MOOD, WEATHER } from "../util.js";
 import * as store from "../store.js";
 
@@ -49,16 +49,7 @@ export default {
       const ms = store.moments().filter((m) => m.recordDate === today);
       momentList.replaceChildren();
       if (!ms.length) momentList.append(emptyState("💭", "오늘 남긴 순간 메모가 없습니다."));
-      ms.forEach((m) => momentList.append(momentItem(m, {
-        onEdit: async (x) => {
-          const v = await promptDialog({ title: "순간 메모 수정", value: x.content || "" });
-          if (v) store.editMoment(x.id, v).catch((e) => toast("수정 실패: " + e.message, true));
-        },
-        onDelete: async (x) => {
-          if (await confirmDialog("이 메모를 삭제하시겠습니까?", { title: "메모 삭제", okText: "삭제", danger: true }))
-            store.deleteMoment(x.id).catch((e) => toast("삭제 실패: " + e.message, true));
-        },
-      })));
+      ms.forEach((m) => momentList.append(momentItem(m, momentHandlers)));
     }
     render();
     return { update: render };
